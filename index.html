@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DD-214 Out the Door</title>
+<meta name="claude:search" content="Project home for DD-214 Out the Door, a free plan builder for veterans getting out of the military. Shows the problem, a live example of the plan with its next-step panel and deadline timeline, how it uses automation, analytics and AI, and a section on whether it worked. Clean white and slate-blue design like a well-made public service site.">
+<meta name="description" content="DD-214 Out the Door: every agency, deadline and appointment for getting out of the military, in one free plan. A BMIS 235 final project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>try{var z=localStorage.getItem('dd214todone.size');if(z)document.documentElement.dataset.size=z}catch(e){}</script>
+</head>
+<body data-page="home">
+<!-- ==========================================================
+     PROJECT HOME (graded from this page, top to bottom):
+     1. THE PROBLEM   - Christian's three lines, word for word
+     2. THE SOLUTION  - the tool (checklist.html) + a live example
+     3. DID IT WORK?  - Christian's own words, after testing
+     4. NAME          - footer
+     Anything marked class="todo" still needs Christian's words.
+     ========================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l2 5-2.6 1.6a11.5 11.5 0 0 0 6 6l1.6-2.6 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.6v.1"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11.5L15 8l1.5 4H5"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M6 12h12M4 18h7"/><path d="M15 3v18" stroke-dasharray="2 2.5"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></g></symbol>
+</svg>
+
+<div class="crisis"><div class="wrap"><span><b>Veterans Crisis Line:</b> dial <a href="tel:988">988</a>, then press 1</span><span>or text <a href="sms:838255">838255</a></span><span class="soft">Free, 24/7</span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="DD-214 Out the Door, project home"><span class="mark" aria-hidden="true">214</span><span class="wm"><b>DD-214</b> Out the Door<small>Every agency, deadline and appointment for getting out</small></span></a>
+    <div class="tools">
+      <div class="size" role="group" aria-label="Text size">
+        <button type="button" data-size="0" aria-pressed="true" aria-label="Normal text">A</button><button type="button" data-size="1" aria-pressed="false" aria-label="Larger text">A</button><button type="button" data-size="2" aria-pressed="false" aria-label="Largest text">A</button>
+      </div>
+      <a class="btn line" href="presentation.html">Presentation</a>
+      <a class="btn" href="checklist.html">Build my plan</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. THE PROBLEM (top, the three lines, word for word, in Christian's own words: no AI) -->
+  <section class="sec wrap" id="problem" aria-labelledby="problem-h">
+    <h1 id="problem-h">The problem</h1>
+    <dl class="three">
+      <dt>The problem:</dt>
+      <dd>When service members get out of the military, they have to manage their VA disability claim, TRICARE, life insurance, GI Bill and state benefits across separate websites, logins, phone lines and deadlines, and there&rsquo;s no one place that puts it all in order for them. Some of the windows are short. Retirees get 90 days to enroll in TRICARE without a gap in coverage, and you get 240 days to convert SGLI to VGLI life insurance without answering health questions. About 200,000 service members get out every year, so this isn&rsquo;t just me.</dd>
+      <dt>How I found it:</dt>
+      <dd>I lived it. I medically retired from the Air Force this year after almost 14 years, moved from Nevada to Washington around the same time, and I&rsquo;m still working through parts of it now.</dd>
+      <dt>What &ldquo;fixed&rdquo; looks like:</dt>
+      <dd>A vet who is getting out can answer a few questions and, in about 5 minutes, have a personal checklist in the right order. It would have the official link or phone number for every step and a reminder before each deadline so nothing gets missed.</dd>
+    </dl>
+  </section>
+
+  <!-- 2. THE SOLUTION -->
+  <section class="sec solution" id="solution" aria-labelledby="solution-h">
+    <div class="wrap">
+      <div class="sol-intro">
+        <div>
+          <h2 id="solution-h">The solution: DD-214 Out the Door</h2>
+          <p>Answer 5 quick questions and get one plan for getting out of the military: every agency, every deadline and every appointment, in order, with the official link and phone number for each step.</p>
+          <div class="acts">
+            <a class="btn big" href="checklist.html">Build my plan</a>
+            <a class="btn line big" href="checklist.html#example">See an example</a>
+          </div>
+        </div>
+        <ul class="trustlist" aria-label="What to expect">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Free. No ads, no sign-up, nothing to sell.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Never asks for your Social Security number, benefits number or claim numbers.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Every step links to the official source, like va.gov or tricare.mil.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Facts checked against those sources on December 8, 2026.</span></li>
+        </ul>
+      </div>
+
+      <div class="preview" id="preview"><p class="lab">Loading the example&hellip;</p></div>
+
+      <div class="feat">
+        <article>
+          <span class="ic"><svg aria-hidden="true"><use href="#i-list"/></svg></span>
+          <span class="kind">Automation</span>
+          <h3>Builds your plan for you</h3>
+          <p>Your answers pick the steps that apply and put them in order. One tap adds every deadline and appointment to your calendar, with reminders.</p>
+        </article>
+        <article>
+          <span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+          <span class="kind">Analytics</span>
+          <h3>Every deadline at a glance</h3>
+          <p>TRICARE, VGLI life insurance, VA claim and dental windows come from different agencies. Here they sit on one timeline with today marked, so a closing window is easy to spot.</p>
+        </article>
+        <article>
+          <span class="ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+          <span class="kind">AI</span>
+          <h3>Plain English, with sources</h3>
+          <p>AI turned official VA, TRICARE and DFAS wording into short, plain steps. Every step links to the official page, and dotted words explain themselves when you tap them.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:1.8rem">Made for vets of every age</h3>
+      <ul class="ages">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Large type, plus buttons at the top to make it bigger</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>One question per screen, with big buttons</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A &ldquo;Your next step&rdquo; box, so there is always one clear thing to do</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Works on a phone, a tablet or a computer</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Prints on paper with every step spelled out</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tap-to-call numbers for every agency</span></li>
+      </ul>
+
+      <div class="made">
+        <div>
+          <h3>Who made what</h3>
+          <p>AI (Claude) wrote the code and the plain-English wording, working from the official pages linked in each step. The facts were checked against those pages on December 8, 2026.</p>
+        </div>
+        <div>
+          <h3>What Christian decided</h3>
+          <p class="todo"><b>Christian writes this.</b> The problem, what to build and why, and what changed after testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DID IT WORK? (bottom, Christian's own words) -->
+  <section class="sec wrap" id="did-it-work" aria-labelledby="dw-h">
+    <h2 id="dw-h">Did it work?</h2>
+    <dl class="three">
+      <dt>How it was used, and by whom:</dt>
+      <dd><span class="todo"><b>After testing.</b> Who tried it (another vet who is getting out) and what they did with it.</span></dd>
+      <dt>Did it fix the problem? How do you know:</dt>
+      <dd><span class="todo"><b>After testing.</b> For example: how long it took them to get a plan, and whether it showed a deadline they did not know about.</span></dd>
+      <dt>What you changed after testing:</dt>
+      <dd><span class="todo"><b>After testing.</b> At least one change made because of the test.</span></dd>
+    </dl>
+  </section>
+</main>
+
+<!-- 4. NAME (footer) -->
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Christian Mohlenhoff</strong>, BMIS 235 Final Project, Gonzaga University. <a href="presentation.html">Final presentation slide</a></p>
+    <p>DD-214 Out the Door is a free, independent tool. It is not a government website, and it is not connected to VA, DoD or any other agency. Always confirm with the agency before you act.</p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+    <h2 id="sheet-t" tabindex="-1"></h2>
+    <div id="sheet-b"></div>
+    <div class="sheet-acts"><button type="button" class="btn plain" id="sheet-x">Close</button></div>
+  </div>
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

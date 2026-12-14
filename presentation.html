@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Mohlenhoff · BMIS 235 Final Project</title>
+<meta name="claude:search" content="Two-slide presentation hub for Christian Mohlenhoff's BMIS 235 final project, DD-214 Out the Door. Landing slide: name, the three-line problem statement on the left, and two cards on the right (The solution opens the live tool, Takeaways opens a second slide). Takeaways slide: what this made me think, the biggest lesson, the hardest part.">
+<meta name="description" content="Christian Mohlenhoff's BMIS 235 final presentation: DD-214 Out the Door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* One landing slide that works like a hub (Correia's sample structure):
+   top = name, left = three-line problem, right = two cards. */
+:root{
+  --ink:#151a20; --soft:#4a5562; --rule:#d3d9e0; --alt:#f3f5f7;
+  --brand:#1d3f5f; --brand-dark:#16324c; --brand-tint:#ebf2f8; --brand-text:#1d3f5f;
+  --dark:#20262d;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(13px,min(1.05vw + 3px,1.82vh),24px)}
+@media (max-width:760px){html{font-size:16px}}
+body{margin:0;background:#e9edf1;color:var(--ink);font:400 1rem/1.5 "Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Libre Franklin","Franklin Gothic Medium",Arial,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.1}
+a{color:inherit}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:5}
+
+.slide{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(.6rem,2.2vh,2rem) clamp(.75rem,2.5vw,2.5rem)}
+.slide[hidden]{display:none}
+.frame{width:100%;max-width:64rem;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 1px 2px rgba(20,30,40,.06),0 10px 30px rgba(20,30,40,.08);padding:clamp(1.25rem,3.6vw,3.25rem) clamp(1.25rem,4vw,3.75rem) clamp(1.25rem,3vw,2.75rem)}
+
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.35rem 1.5rem;border-bottom:3px solid var(--ink);padding-bottom:.6rem;margin-bottom:clamp(1.1rem,2.6vw,2rem)}
+.head h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800}
+.head p{margin:0 0 .3rem;font-family:"Libre Franklin",Arial,sans-serif;font-weight:700;color:var(--soft);font-size:1rem}
+
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+.lines{margin:0;display:grid;gap:1rem}
+.line{border-left:4px solid var(--brand);padding:.05rem 0 .1rem 1rem}
+.line dt{font-family:"Libre Franklin",Arial,sans-serif;font-weight:700;color:var(--brand-text);font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.line dd{margin:0;font-size:1rem;line-height:1.45}
+.line.lead dd{font-size:1.02rem}
+
+.cards{display:grid;gap:1rem}
+.card{display:block;text-decoration:none;border-radius:10px;padding:1.15rem 1.35rem 1.25rem;color:#fff;transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,30,40,.18)}
+.card:focus-visible{outline:4px solid #f0b429;outline-offset:3px}
+.card .n{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.card h2{font-size:clamp(1.6rem,3.2vw,2.25rem);font-weight:800;margin:.2rem 0 .35rem;display:flex;align-items:center;gap:.5rem}
+.card h2 svg{width:.8em;height:.8em;flex:none}
+.card p{margin:0;font-size:.98rem;line-height:1.4;opacity:.95}
+.card.sol{background:var(--brand)}
+.card.sol:hover{background:var(--brand-dark)}
+.card.take{background:var(--dark)}
+.alt{margin:.1rem 0 0;font-size:.85rem;color:var(--soft)}
+.alt a{color:var(--brand-text);font-weight:600}
+
+.url{margin:clamp(1rem,2.4vw,1.8rem) 0 0;padding-top:.75rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;font-size:.85rem;color:var(--soft)}
+.url b{color:var(--ink)}
+
+/* Takeaways slide */
+.tk{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:760px){.tk{grid-template-columns:1fr}}
+.tk article{background:var(--alt);border:1px solid var(--rule);border-top:4px solid var(--brand);border-radius:8px;padding:1.05rem 1.15rem 1.2rem}
+.tk h3{font-size:1.32rem;font-weight:700;margin-bottom:.55rem}
+.tk p{margin:0;font-size:1.1rem;line-height:1.45}
+.back{display:inline-flex;align-items:center;gap:.5rem;margin-top:clamp(1.2rem,2.6vw,2rem);background:var(--ink);color:#fff;text-decoration:none;border-radius:6px;padding:.6rem 1.1rem;font-weight:700;font-size:.95rem}
+.back:hover{background:#000}
+.back svg{width:1em;height:1em}
+
+.bar{background:#fff;border-top:1px solid var(--rule);font-size:.78rem;color:var(--soft);text-align:center;padding:.45rem 1rem}
+.bar a{color:var(--brand-text)}
+@media print{body{background:#fff}.frame{box-shadow:none}.bar{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to the slide</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- SLIDE 1: landing slide (the hub) -->
+<main class="slide" id="home" aria-labelledby="home-h">
+  <div class="frame">
+    <header class="head">
+      <h1 id="home-h">Christian Mohlenhoff</h1>
+      <p>BMIS 235 &middot; Final Project</p>
+    </header>
+
+    <div class="grid">
+      <!-- Left: the three-line problem statement (same words as the home page) -->
+      <dl class="lines">
+        <div class="line lead">
+          <dt>The problem</dt>
+          <dd>When service members get out of the military, they have to manage their VA disability claim, TRICARE, life insurance, GI Bill and state benefits across separate websites, logins, phone lines and deadlines, and there&rsquo;s no one place that puts it all in order for them. Some of the windows are short. Retirees get 90 days to enroll in TRICARE without a gap in coverage, and you get 240 days to convert SGLI to VGLI life insurance without answering health questions. About 200,000 service members get out every year, so this isn&rsquo;t just me.</dd>
+        </div>
+        <div class="line">
+          <dt>How I found it</dt>
+          <dd>I lived it. I medically retired from the Air Force this year after almost 14 years, moved from Nevada to Washington around the same time, and I&rsquo;m still working through parts of it now.</dd>
+        </div>
+        <div class="line">
+          <dt>What &ldquo;fixed&rdquo; looks like</dt>
+          <dd>A vet who is getting out can answer a few questions and, in about 5 minutes, have a personal checklist in the right order. It would have the official link or phone number for every step and a reminder before each deadline so nothing gets missed.</dd>
+        </div>
+      </dl>
+
+      <!-- Right: two cards -->
+      <div class="cards">
+        <a class="card sol" href="checklist.html?from=slide">
+          <span class="n">Card 1</span>
+          <h2>The solution <svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p><b>DD-214 Out the Door.</b> Answer 5 questions and get one plan: every agency, deadline and appointment, in order.</p>
+        </a>
+        <a class="card take" href="#takeaways">
+          <span class="n">Card 2</span>
+          <h2>Takeaways <svg aria-hidden="true"><use href="#i-arrow"/></svg></h2>
+          <p>What this made me think, my biggest lesson, and the hardest part.</p>
+        </a>
+        <p class="alt">Backup: <a href="checklist.html?from=slide#example">open a finished example plan</a></p>
+      </div>
+    </div>
+
+    <p class="url"><span>Live site: <b class="site-url">dd214-out-the-door.pages.dev</b></span><a href="index.html">Project home page</a></p>
+  </div>
+</main>
+
+<!-- SLIDE 2: takeaways -->
+<section class="slide" id="takeaways" aria-labelledby="tk-h" hidden>
+  <div class="frame">
+    <header class="head">
+      <h1 id="tk-h">Takeaways</h1>
+      <p>Christian Mohlenhoff</p>
+    </header>
+    <div class="tk">
+      <article>
+        <h3>What did this make me think?</h3>
+        <p>Trust matters as much as the information. Young troops get taken advantage of, so if a site looks gimmicky or asks for your Social Security number, vets close it. This one had to look plain, link the official source for every step, and never ask for personal numbers.</p>
+      </article>
+      <article>
+        <h3>The biggest lesson</h3>
+        <p>Pick a problem you&rsquo;ve lived. I knew which deadlines matter because I&rsquo;m working through them myself. Then check every fact against the official source, because a wrong deadline is worse than no deadline.</p>
+      </article>
+      <article>
+        <h3>The hardest part</h3>
+        <p>Making it look trustworthy. My first version had stencil letters, olive green and a dog tag, and it looked like a gimmick. I scrapped that look and rebuilt it clean and simple, like a real public service site.</p>
+      </article>
+    </div>
+    <a class="back" href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Back to home</a>
+  </div>
+</section>
+
+
+<script>
+(function () {
+  var home = document.getElementById('home'), tk = document.getElementById('takeaways');
+  // Show the live address of wherever this page is hosted.
+  try {
+    var h = location.hostname;
+    if (h && !/^(localhost|127\.0\.0\.1)$/.test(h) && !/claude/.test(h)) {
+      document.querySelectorAll('.site-url').forEach(function (el) { el.textContent = h; });
+    }
+  } catch (e) { /* keep the default text */ }
+  function show() {
+    var t = location.hash === '#takeaways';
+    home.hidden = t; tk.hidden = !t;
+    var h = (t ? tk : home).querySelector('h1');
+    document.title = (t ? 'Takeaways' : 'Christian Mohlenhoff') + ' · BMIS 235 Final Project';
+    window.scrollTo(0, 0);
+    if (h && document.activeElement && document.activeElement !== document.body) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  window.addEventListener('hashchange', show);
+  // Arrow keys: right = takeaways, left / Escape = home.
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' && location.hash !== '#takeaways') location.hash = '#takeaways';
+    else if ((e.key === 'ArrowLeft' || e.key === 'Escape') && location.hash === '#takeaways') location.hash = '#home';
+  });
+  show();
+})();
+</script>
+</body>
+</html>
