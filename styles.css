@@ -342,3 +342,6 @@ details.how[open] summary::before{transform:rotate(45deg)}
   .links a::after{content:" — " attr(href);font-size:9pt;color:#333;word-break:break-all}
   .printonly{display:block!important}
 }
+
+/* Headings that get focus for screen readers do not need a visible box */
+[tabindex="-1"]:focus{outline:none}
