@@ -87,6 +87,7 @@
       steps: c => [].concat(
         c.in ? ['Read your DD-214 worksheet carefully before you sign. Fixing a mistake later takes much longer.'] : [],
         ['Make a few paper copies and keep the original somewhere safe.', 'Save a scan or a clear phone photo of it.', 'Lost it? Request a free copy through VA.gov or the National Archives.']),
+      ready: c => c.in ? ['Your DD-214 worksheet from your out-processing office'] : ['Your DD-214, or a clear scan of it'],
       links: [{ t: 'VA: get your military records', u: 'https://www.va.gov/records/get-military-service-records/' },
               { t: 'National Archives: military service records', u: 'https://www.archives.gov/veterans/military-service-records' }],
       when: () => ({ type: 'now' })
@@ -97,6 +98,7 @@
       title: 'Start your Transition Assistance Program (TAP)',
       why: '[[TAP]] is required. Your initial counseling and pre-separation counseling must be done no later than 365 days before your last day. Retirees can start up to 2 years out.',
       steps: ['Call your base transition (TAP) office and book initial counseling.', 'Finish pre-separation counseling.', 'Sign up for the TAP classes that fit your plans: a job, school, a trade or your own business.'],
+      ready: ['Your planned last day in uniform'],
       links: [{ t: 'DoD Transition Assistance Program', u: 'https://www.dodtap.mil/' },
               { t: 'Military OneSource: separation checklist', u: 'https://www.militaryonesource.mil/transition-retirement/separation/military-separation-checklist/' }],
       phones: ['mos'], appt: 'tap',
@@ -108,6 +110,7 @@
       title: 'Book your Separation Health Assessment and copy your medical records',
       why: 'This exam records your health as you leave, and VA uses it for disability claims. Get a copy of your service treatment records while they are easy to reach.',
       steps: ['Call your military clinic and book the Separation Health Assessment.', 'Ask for a copy of your service treatment records.', 'Add the exam to My appointments so you don’t miss it.'],
+      ready: ['Your planned last day in uniform', 'A list of any health problems from service'],
       links: [{ t: 'TRICARE: separating from active duty', u: 'https://tricare.mil/LifeEvents/Separating' }],
       appt: 'tricare',
       when: c => ({ type: 'due', due: c.d(0), late: true, label: 'Before your last day,', cal: 'before your last day in uniform' })
@@ -132,6 +135,7 @@
       title: 'Stay on top of your IDES case',
       why: 'If you are being medically retired through [[IDES]], VA gives you a proposed disability rating before you leave. Keep every IDES appointment, and ask your [[PEBLO]] when something isn’t clear.',
       steps: ['Add every IDES exam and meeting to My appointments.', 'Read each letter and decision as soon as it comes.', 'Want someone in your corner? A [[VSO]] can help for free.'],
+      ready: ['Your IDES letters and decisions', 'Your [[PEBLO]]’s phone number'],
       links: [{ t: 'VA: IDES and claims before discharge', u: 'https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/' }],
       appt: 'cp',
       when: () => ({ type: 'now' })
@@ -142,6 +146,7 @@
       title: 'Transfer your GI Bill to family before you get out',
       why: 'If you want your spouse or kids to use your Post-9/11 GI Bill, the transfer has to be approved while you are still serving, and it comes with extra service time. Once you are out, it is too late.',
       steps: ['Talk to your base education or career counselor this week.', 'If you qualify, request the transfer in milConnect.', 'Make sure your family members are listed in [[DEERS]].'],
+      ready: ['Your family members’ names, already listed in [[DEERS]]'],
       links: [{ t: 'VA: transfer your Post-9/11 GI Bill', u: 'https://www.va.gov/education/transfer-post-9-11-gi-bill-benefits/' },
               { t: 'milConnect', u: 'https://milconnect.dmdc.osd.mil/milconnect/' }],
       when: c => ({ type: 'due', due: c.d(0), label: 'Before your last day,', cal: 'before your last day in uniform' })
@@ -152,6 +157,7 @@
       title: c => ifUnsure(c, 'If you are retiring: ') + 'Decide on the Survivor Benefit Plan (SBP) before you retire',
       why: '[[SBP]] keeps part of your retired pay going to your spouse or kids after you die, for a monthly cost. You choose on your retirement paperwork (DD Form 2656), and it is hard to change later.',
       steps: ['Meet with an SBP counselor before you sign. Your base retirement office can set it up.', 'Married and choosing less than full spouse coverage? Your spouse has to agree in writing.', 'Keep a copy of your signed DD Form 2656.'],
+      ready: ['Your spouse, if you choose less than full spouse coverage (they must agree in writing)', 'Your retirement paperwork (DD Form 2656)'],
       links: [{ t: 'DFAS: Survivor Benefit Plan', u: 'https://www.dfas.mil/RetiredMilitary/provide/sbp/' }],
       when: c => ({ type: 'due', due: c.d(0), label: 'Before your last day,', cal: 'before your last day in uniform' })
     },
@@ -161,6 +167,7 @@
       title: c => ifUnsure(c, 'If you are retiring: ') + 'Sign up for retiree dental (and vision) through FEDVIP',
       why: 'Your active-duty dental coverage ends when you retire. You can enroll in [[FEDVIP]] from 31 days before to 60 days after your retirement date. Enroll before the date to avoid a gap. Vision plans are open to you if you are in a TRICARE health plan.',
       steps: ['Compare the dental and vision plans on BENEFEDS.gov.', 'Enroll online or by phone.'],
+      ready: ['Your retirement date', 'Names and birth dates of family members you want covered'],
       links: [{ t: 'BENEFEDS: FEDVIP dental and vision', u: 'https://www.benefeds.gov/' }],
       phones: ['benefeds'],
       when: c => ({ type: 'due', open: c.d(-31), due: c.d(60), label: 'Enroll by', cal: 'last day to enroll' }),
@@ -191,6 +198,7 @@
       title: c => ifUnsure(c, 'If you are separating: ') + 'Line up health coverage for after your last day',
       why: 'When you separate, TRICARE ends on your last day, unless you qualify for [[TAMP]] (180 days of free coverage, for example after an involuntary separation). No other coverage? You can buy [[CHCBP]], but only within 60 days after your TRICARE or TAMP ends.',
       steps: ['Ask your separation office whether you qualify for TAMP.', 'Line up other coverage: a new job’s plan, VA health care, or a spouse’s plan.', 'Need CHCBP? Apply within 60 days after your coverage ends.'],
+      ready: ['Your DD-214 (your proof you qualify)', 'The first 3 months of premium, if you buy CHCBP'],
       links: [{ t: 'TRICARE: separating from active duty', u: 'https://tricare.mil/LifeEvents/Separating' },
               { t: 'TRICARE: TAMP', u: 'https://www.tricare.mil/TAMP' },
               { t: 'TRICARE: CHCBP', u: 'https://tricare.mil/chcbp' }],
@@ -205,6 +213,7 @@
       title: c => ifUnsure(c, 'If you are retiring: ') + 'Get your retiree ID card, and new cards for your family',
       why: 'Your status changes when you retire, so you and your family need new ID cards. You will use them for TRICARE and getting on base.',
       steps: ['Book a time at a [[RAPIDS]] ID card office. No login needed.', 'Bring 2 IDs (one with a photo), your DD-214 (Member 4 copy) and your retirement orders.', 'Each office posts its own rules, so check yours before you go.'],
+      ready: ['2 IDs (one with a photo)', 'Your DD-214 (Member 4 copy) and your retirement orders'],
       links: [{ t: 'ID Card Office Online: find an office and book', u: 'https://idco.dmdc.osd.mil/idco/' }],
       phones: ['deers'], appt: 'id',
       when: c => c.in ? { type: 'from', open: c.d(1) } : { type: 'now' }
@@ -215,6 +224,7 @@
       title: 'Keep your address and family current in DEERS',
       why: 'TRICARE and other benefits use the address and family information in [[DEERS]]. Update it whenever you move or your family changes.',
       steps: ['Go to ID Card Office Online and choose \u201cMy Profile.\u201d', 'Or call the DEERS office.'],
+      ready: ['Your military ID card', 'Your new address, or the marriage or birth papers for a family change'],
       links: [{ t: 'ID Card Office Online', u: 'https://idco.dmdc.osd.mil/idco/' }],
       phones: ['deers'],
       when: c => c.daysOut > 365 ? { type: 'any' } : { type: 'now' }
@@ -225,6 +235,7 @@
       title: c => ifUnsure(c, 'If you are retiring: ') + 'Make sure your retired pay starts (myPay)',
       why: 'DFAS aims to pay your first retired pay on the first business day of the month after you retire, if your paperwork is complete. myPay shows your statement, address and direct deposit.',
       steps: ['Log in to myPay.', 'Check your Retiree Account Statement, mailing address and direct deposit.', 'Something wrong or missing? Call DFAS Retired Pay.'],
+      ready: ['Your retirement orders', 'Your bank’s routing and account numbers, to check direct deposit'],
       links: [{ t: 'myPay', u: 'https://mypay.dfas.mil/' }],
       phones: ['dfas'],
       when: c => c.in ? { type: 'from', open: c.d(1) } : { type: 'now' }
@@ -235,6 +246,7 @@
       title: 'Check Concurrent Receipt and CRSC',
       why: 'If you get both retired pay and VA disability pay, the law takes the VA amount out of your retired pay. That is the [[VA waiver]]. [[Concurrent Receipt]] (formerly CRDP) gives some or all of it back if you qualify, and DFAS applies it on its own. [[CRSC]] covers combat-related disabilities, and you apply for it through your branch.',
       steps: ['Look for the VA waiver on your Retiree Account Statement in myPay.', 'Think you qualify for CRSC? Apply through your branch of service.', 'Questions? Call DFAS Retired Pay.'],
+      ready: ['Your VA rating decision letter', 'Your Retiree Account Statement from myPay'],
       links: [{ t: 'DFAS: CRSC and CRDP payments', u: 'https://www.dfas.mil/retiredmilitary/disability/payment/' }],
       phones: ['dfas'],
       when: () => ({ type: 'any' })
@@ -276,6 +288,7 @@
       title: 'Apply for one-time free VA dental care',
       why: 'If you served 90 or more days on active duty and your DD-214 doesn’t show a complete dental exam and all needed treatment before you left, VA may cover a one-time round of dental care. You must apply within 180 days after discharge.',
       steps: ['Check your DD-214 for a note about a completed dental exam and treatment.', 'Apply for VA health care and ask about one-time (Class II) dental care.', 'Don’t wait for the last week.'],
+      ready: ['Your DD-214 (look for the note about a dental exam)'],
       links: [{ t: 'VA: dental care', u: 'https://www.va.gov/health-care/about-va-health-benefits/dental-care/' }],
       phones: ['vahealth'],
       when: c => ({ type: 'due', open: c.in ? c.d(0) : null, due: c.d(180), label: 'Apply by', cal: 'last day to apply' }),
@@ -289,6 +302,7 @@
       why: c => 'Your [[SGLI]] coverage continues for 120 days after you get out. To keep coverage after that, apply for [[VGLI]]. Apply within 240 days and there are no health questions. The last day to apply is 1 year and 120 days after you get out.'
         + (c.has('rated') ? ' With a VA rating, you can also look at [[VALife]]: up to $40,000, no health questions.' : ''),
       steps: ['Apply through OSGLI (Prudential): online from VA’s VGLI page, or by phone.', 'Have your DD-214 handy.', 'Apply a few weeks early. Don’t count on the last day.'],
+      ready: ['Your DD-214 (for your separation date)', 'How much SGLI coverage you had when you got out'],
       links: [{ t: 'VA: Veterans’ Group Life Insurance (VGLI)', u: 'https://www.va.gov/life-insurance/options-eligibility/vgli/' },
               { t: 'VA: VALife', u: 'https://www.benefits.va.gov/insurance/valife.asp' }],
       phones: ['osgli'],
@@ -306,6 +320,7 @@
       title: 'Expect three calls from VA Solid Start',
       why: 'VA calls every newly separated vet around 90, 180 and 365 days after they get out, to help with benefits. The calls are real. They come from 800-827-0611, and they won’t ask for financial information.',
       steps: ['Save 800-827-0611 in your phone as \u201cVA Solid Start.\u201d', 'Keep your phone number and address current on VA.gov.', 'Missed a call? Call them back.'],
+      ready: ['Nothing to fill out. Save 800-827-0611 in your phone so you pick up.'],
       links: [{ t: 'VA Solid Start', u: 'https://benefits.va.gov/transition/solid-start.asp' }],
       phones: ['solid'],
       when: () => ({ type: 'any' }),
@@ -318,6 +333,7 @@
       why: 'A [[VIC]] is a free digital photo ID from VA that shows you are a veteran. It is handy for discounts, so you don’t have to carry your DD-214.',
       steps: ['Apply online at VA.gov.', 'Upload a scan of your DD-214 and a government photo ID.', 'Add a color photo of yourself from the shoulders up.'],
       watch: 'VA’s own form asks for your Social Security number. That is normal on VA.gov. This checklist never asks for it.',
+      ready: ['A scan of your DD-214', 'A government photo ID', 'A color photo of you from the shoulders up'],
       links: [{ t: 'VA: Veteran ID Card', u: 'https://www.va.gov/records/get-veteran-id-cards/vic/' }],
       when: c => c.in ? { type: 'from', open: c.d(1) } : { type: 'any' }
     },
@@ -331,6 +347,7 @@
       steps: c => c.wa
         ? ['Call WDVA or book a claims appointment online.', 'Ask what your VA rating qualifies you for in Washington.']
         : ['Find your state’s veterans office on VA’s list.', 'Ask if they offer free help with VA claims.', 'Ask what your VA rating, if you have one, qualifies you for.'],
+      ready: c => ['Your DD-214 (Member 4 copy)'].concat(c.has('rated') ? ['Your VA rating letter'] : []),
       links: c => c.wa
         ? [{ t: 'WDVA: claims help and appointments', u: 'https://dva.wa.gov/veterans-service-members-and-their-families/veterans-benefits/claims-assistance' },
            { t: 'WDVA: benefits by VA rating', u: 'https://dva.wa.gov/veterans-service-members-and-their-families/veterans-benefits/claims-assistance/benefits-available-service-connected-disabled-veterans-0-100' }]
@@ -345,6 +362,7 @@
       why: c => 'No job lined up yet? [[UCX]] can pay unemployment based on your military service. Apply in the state where you live now, ideally the week you get out.'
         + (c.wa ? ' In Washington you can apply if you were discharged within the last 18 months and you are in the state when you apply.' : ''),
       steps: ['Apply with your state’s unemployment office. Online is fastest.', 'Have your DD-214 (Member 4 copy) ready. They will ask for it.', 'Keep up with your weekly job-search requirements.'],
+      ready: ['Your DD-214 (Member 4 copy)'],
       links: c => c.wa
         ? [{ t: 'Washington ESD: unemployment for military members', u: 'https://esd.wa.gov/get-financial-help/unemployment-benefits/basic-eligibility-requirements/military-members' }]
         : [{ t: 'CareerOneStop (Dept. of Labor): find your state’s unemployment office', u: 'https://www.careeronestop.org/Veterans/Toolkit/find-unemployment-benefits.aspx' }],
@@ -357,6 +375,7 @@
       title: 'Get free career and school counseling from VA',
       why: 'VA’s Personalized Career Planning and Guidance ([[Chapter 36]]) helps you choose a career or school, make a plan and build a resume. Apply from 6 months before you get out until 1 year after, or anytime you have GI Bill benefits.',
       steps: ['Read the eligibility on VA.gov and apply online.', 'Meet your counselor, and add the meeting to My appointments.'],
+      ready: c => c.in ? ['Your planned last day in uniform'] : ['Your DD-214'],
       links: [{ t: 'VA: educational and career counseling (Chapter 36)', u: 'https://www.va.gov/careers-employment/education-and-career-counseling/' }],
       appt: 'other',
       when: c => ({ type: 'due', open: c.d(-182), due: yearAfter(c), label: 'Apply by', cal: 'last day to apply' }),
@@ -371,6 +390,7 @@
           ? ' Post-9/11 GI Bill benefits don’t expire when your last day is on or after January 1, 2013.'
           : ' If you left active duty before 2013, Post-9/11 GI Bill benefits have a 15-year limit. Check your dates.'),
       steps: ['Apply online at VA.gov. Your school’s VA office can help.', 'Watch for your Certificate of Eligibility by mail or online.', 'Give the COE to your school’s VA certifying official, and add that meeting to My appointments.'],
+      ready: ['Your DD-214', 'Your school’s name and the program you plan to start'],
       links: [{ t: 'VA: apply for education benefits', u: 'https://www.va.gov/education/how-to-apply/' }],
       phones: ['gibill'], appt: 'school',
       when: () => ({ type: 'any' })
@@ -384,6 +404,7 @@
           ? ' When your last day is on or after January 1, 2013, there is no time limit to use it.'
           : ' If you got out before 2013, a 12-year limit may apply. Ask VA.'),
       steps: ['Check the eligibility on VA.gov.', 'Apply online.', 'Meet your counselor, and add the meeting to My appointments.'],
+      ready: ['Your VA rating letter', 'Your DD-214'],
       links: [{ t: 'VA: Veteran Readiness and Employment', u: 'https://www.va.gov/careers-employment/vre/' }],
       phones: ['vaben'], appt: 'other',
       when: () => ({ type: 'any' })
@@ -394,6 +415,7 @@
       title: 'Get your VA home loan Certificate of Eligibility',
       why: 'This is the first step toward a VA-backed home loan. It tells your lender you qualify. (Yes, \u201cCOE\u201d also means your GI Bill letter. Different paper.)',
       steps: c => ['Request it online at VA.gov.', c.in ? 'Still serving? Get a signed statement of service from your command.' : 'Have your DD-214 ready.'],
+      ready: c => c.in ? ['A signed statement of service from your command'] : ['Your DD-214'],
       links: [{ t: 'VA: request a home loan COE', u: 'https://www.va.gov/housing-assistance/home-loans/how-to-request-coe/' }],
       when: () => ({ type: 'any' })
     },
@@ -403,6 +425,7 @@
       title: 'Use the PACT Act for toxic exposure',
       why: 'Exposed to burn pits, Agent Orange or other toxins? The [[PACT Act]] added more than 20 conditions that VA presumes were caused by toxic exposure. Every vet enrolled in VA health care gets a toxic exposure screening, with a follow-up at least every 5 years.',
       steps: ['Enroll in VA health care if you haven’t yet.', 'Ask for your toxic exposure screening.', 'File a claim for any condition linked to exposure. A [[VSO]] can help for free.'],
+      ready: ['Your DD-214 (it shows when and where you served)', 'A list of your symptoms or conditions'],
       links: [{ t: 'VA: the PACT Act and your benefits', u: 'https://www.va.gov/resources/the-pact-act-and-your-va-benefits/' }],
       phones: ['myva411'],
       when: () => ({ type: 'any' })
@@ -413,6 +436,7 @@
       title: 'Get Medicare Part B at 65 to keep TRICARE',
       why: 'At 65, your TRICARE becomes [[TRICARE For Life]]. It works with Medicare and only covers you if you have Medicare Part A and Part B. If you have Part A and don’t sign up for Part B, you lose TRICARE.',
       steps: ['About 3 months before you turn 65, sign up for Medicare Part A and Part B with Social Security.', 'Once you have both, TRICARE For Life starts on its own.', 'Questions? Call the TRICARE For Life line.'],
+      ready: ['Your Medicare card showing Part A and Part B'],
       links: [{ t: 'TRICARE For Life', u: 'https://tricare.mil/tfl' }],
       phones: ['tfl'],
       when: () => ({ type: 'any' })
@@ -423,6 +447,7 @@
       title: 'Ask about VA Pension',
       why: 'For wartime vets with limited income: [[VA Pension]] pays monthly to those who meet certain age or disability rules, and whose income and net worth are under set limits.',
       steps: ['Read the eligibility on VA.gov.', 'Ask a [[VSO]] or your state veterans office to help you apply, for free.'],
+      ready: ['Your DD-214', 'Your yearly income and what you own'],
       links: [{ t: 'VA: Veterans Pension', u: 'https://www.va.gov/pension/' }],
       phones: ['vaben'],
       when: () => ({ type: 'any' })
@@ -434,6 +459,7 @@
       why: 'Accredited [[VSO]] reps, from groups like DAV, VFW, the American Legion, or your county or state veterans office, help with VA claims for free.',
       steps: ['Use VA’s search tool to find an accredited rep near you.', 'Call and book a time, and add it to My appointments.', 'Bring your DD-214, medical records and a list of your conditions.'],
       watch: 'VA warns about people who charge thousands of dollars and promise a high rating. Accredited VSO help is always free.',
+      ready: ['Your DD-214', 'Your medical records', 'A list of your conditions'],
       links: [{ t: 'VA: find an accredited representative', u: 'https://www.va.gov/get-help-from-accredited-representative/find-rep/' }],
       phones: ['myva411'], appt: 'vso',
       when: () => ({ type: 'any' })

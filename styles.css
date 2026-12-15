@@ -345,3 +345,39 @@ details.how[open] summary::before{transform:rotate(45deg)}
 
 /* Headings that get focus for screen readers do not need a visible box */
 [tabindex="-1"]:focus{outline:none}
+
+/* ---------- Changes after testing (Dec 14) ---------- */
+/* "Have ready" at the top of each step, right above the phone number */
+.need{background:var(--alt);border:1px solid var(--rule2);border-left:4px solid var(--brand);border-radius:6px;padding:.5rem .8rem;margin:.45rem 0 0;font-size:.97rem}
+.need b{display:block;font-size:.84rem;text-transform:uppercase;letter-spacing:.05em;color:var(--brand-text);margin-bottom:.1rem}
+.need ul{margin:0;padding-left:1.15rem}
+.need li+li{margin-top:.1rem}
+.task .acts{margin-top:.55rem}
+.task .why{margin:.7rem 0 .2rem}
+.nextup .need{background:var(--paper)}
+.nextup .acts{margin-top:0;padding-top:.1rem}
+.nextup .nx-why{font-size:.98rem;color:var(--ink)}
+/* Short summary and a calendar button that are easy to spot on a phone */
+.sum-s,.cal-top{display:none}
+@media (max-width:760px){
+  .sum-l{display:none}.sum-s{display:inline}
+  .cal-top{display:flex;width:100%;margin-top:.7rem}
+  .planhead{padding:1rem 0 .8rem;gap:.6rem 1rem}
+  .planhead h1{font-size:1.75rem}
+  .example-note{padding:.55rem .8rem;margin-bottom:.8rem}
+  .example-note .btn{min-height:2.6rem;padding:.35em .9em}
+  .nextup{padding:1rem 1rem 1.05rem;gap:.5rem}
+  .nextup h2{font-size:1.3rem}
+  .wm small{display:none}
+  .top .wrap{padding-top:.6rem;padding-bottom:.6rem;gap:.5rem .75rem}
+  .size button{min-height:2.5rem;min-width:2.6rem}
+  .crisis .soft{display:none}
+}
+@media print{.cal-top,.sum-s{display:none!important}.sum-l{display:inline!important}}
+@media (max-width:760px){
+  .meter{display:flex;align-items:center;gap:.75rem;width:100%;min-width:0}
+  .meter .meter-bar{flex:1;margin-top:0}
+  .example-note{flex-wrap:nowrap}
+  .example-note p{font-size:.92rem}
+  .example-note .btn{flex:none;font-size:.92rem}
+}

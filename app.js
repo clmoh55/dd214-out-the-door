@@ -161,6 +161,8 @@
   function telBtn(p, cls) {
     return '<a class="btn ' + (cls || 'line') + ' tel" href="tel:+1' + digits(p.n) + '">' + ico('phone') + '<span>' + esc(p.s) + ' <b>' + esc(p.n) + '</b></span></a>';
   }
+  // "Have ready" sits at the top of each step, right above the phone number (changed after testing).
+  const needHTML = (ready) => ready.length ? '<div class="need"><b>Have ready</b><ul>' + ready.map(r => '<li>' + rich(r) + '</li>').join('') + '</ul></div>' : '';
   const phonesOf = (it, c) => (val(it.phones, c) || []).map(k => D.phones[k]).filter(Boolean);
   function stepHTML(x, c) {
     const it = x.it, id = it.id, done = isDone(x), title = val(it.title, c), ag = D.agencies[it.agency];
@@ -172,20 +174,20 @@
       '<div class="taskbody">' +
         '<div class="taskhead"><h3>' + escT(title) + '</h3><div class="tags">' + chip(x) + '</div></div>' +
         (ag ? '<p class="meta">' + esc(ag.long) + '</p>' : '') +
-        '<p class="why">' + rich(val(it.why, c)) + '</p>' + after +
-        '<details class="how"><summary>How to do it</summary>' +
-          '<ol>' + steps.map(s => '<li>' + rich(s) + '</li>').join('') + '</ol>' +
-          (ready.length ? '<div class="ready"><b>Have ready</b><ul>' + ready.map(s => '<li>' + rich(s) + '</li>').join('') + '</ul></div>' : '') +
-          (it.watch ? '<div class="watch"><b>Watch out</b>' + rich(it.watch) + '</div>' : '') +
-          (links.length ? '<ul class="links">' + links.map(l => '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '<span class="vh"> (opens ' + esc(host(l.u)) + ')</span></a></li>').join('') + '</ul>' : '') +
-          '<p class="src">Source: ' + esc(links[0] ? host(links[0].u) : 'official sites') + '. Checked ' + esc(D.checked) + '.</p>' +
-        '</details>' +
+        needHTML(ready) +
         '<div class="acts">' +
           (links[0] ? '<a class="btn" href="' + esc(links[0].u) + '" target="_blank" rel="noopener">' + ico('out') + '<span>Open <span class="host">' + esc(host(links[0].u)) + '</span></span></a>' : '') +
           ph.map(p => telBtn(p)).join('') +
           (hasDate ? '<button type="button" class="btn plain" data-cal="' + id + '">' + ico('cal') + 'Add to calendar</button>' : '') +
           (it.appt ? '<button type="button" class="btn plain" data-addappt="' + it.appt + '">' + ico('plus') + 'Add appointment</button>' : '') +
         '</div>' +
+        '<p class="why">' + rich(val(it.why, c)) + '</p>' + after +
+        '<details class="how"><summary>How to do it</summary>' +
+          '<ol>' + steps.map(s => '<li>' + rich(s) + '</li>').join('') + '</ol>' +
+          (it.watch ? '<div class="watch"><b>Watch out</b>' + rich(it.watch) + '</div>' : '') +
+          (links.length ? '<ul class="links">' + links.map(l => '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '<span class="vh"> (opens ' + esc(host(l.u)) + ')</span></a></li>').join('') + '</ul>' : '') +
+          '<p class="src">Source: ' + esc(links[0] ? host(links[0].u) : 'official sites') + '. Checked ' + esc(D.checked) + '.</p>' +
+        '</details>' +
       '</div></article>';
   }
 
@@ -203,7 +205,11 @@
     else sum = 'You got out in ' + c.sep.getFullYear() + '.';
     sum += ' You have ' + n + ' steps' + (hot ? ', and ' + hot + (hot === 1 ? ' needs' : ' need') + ' you in the next 30 days.' : '.');
     if (stName && c.state !== 'XX') sum += ' State: ' + stName + '.';
-    $('#plan-sum').textContent = sum;
+    let short = c.in
+      ? (c.daysOut > 0 ? 'Last day was ' + fmtS(c.sep) : 'Last day ' + fmtS(c.sep) + (c.daysToSep > 0 ? ' (' + c.daysToSep + (c.daysToSep === 1 ? ' day)' : ' days)') : ''))
+      : (c.daysOut <= 730 ? 'Out since ' + fmtS(c.sep) : 'Out since ' + c.sep.getFullYear());
+    short += ' · ' + n + ' steps' + (hot ? ' · ' + hot + ' due within 30 days' : '');
+    $('#plan-sum').innerHTML = '<span class="sum-l">' + esc(sum) + '</span><span class="sum-s">' + esc(short) + '</span>';
     $('#example-note').hidden = !S.example;
     $('#passed').hidden = !(c.in && c.daysOut > 0 && !S.example);
     const TY = { retire: 'retiring', medical: 'medical retirement', separate: 'separating', unsure: 'not sure if retiring or separating' };
@@ -218,16 +224,19 @@
   function renderNext(P, el, preview) {
     const x = pickNext(P), c = P.c;
     if (!x) { el.innerHTML = '<p class="lab">' + ico('check') + 'All done</p><h2 id="next-h" tabindex="-1">You’re squared away</h2><p>Every step is marked done. Come back if your plans change. You can still add appointments and use the phone numbers.</p>'; return; }
-    const it = x.it, links = val(it.links, c) || [], ph = phonesOf(it, c);
+    const it = x.it, links = val(it.links, c) || [], ph = phonesOf(it, c), ready = val(it.ready, c) || [];
+    const hasDate = itemEvents(x, c).length > 0;
     el.innerHTML = '<p class="lab">' + ico('flag') + 'Your next step</p>' +
       '<h2 id="next-h" tabindex="-1">' + escT(val(it.title, c)) + '</h2>' +
       '<div class="tags">' + chip(x) + '</div>' +
-      '<p>' + rich(val(it.why, c)) + '</p>' +
+      needHTML(ready) +
       '<div class="acts">' +
         (links[0] ? '<a class="btn" href="' + esc(links[0].u) + '" target="_blank" rel="noopener">' + ico('out') + '<span>Open <span class="host">' + esc(host(links[0].u)) + '</span></span></a>' : '') +
         (ph[0] ? telBtn(ph[0], 'line') : '') +
+        (hasDate && !preview ? '<button type="button" class="btn line" data-cal="' + it.id + '">' + ico('cal') + 'Add to calendar</button>' : '') +
         (preview ? '' : '<button type="button" class="btn line" data-done="' + it.id + '">' + ico('check') + 'Mark as done</button>') +
       '</div>' +
+      '<p class="nx-why">' + rich(val(it.why, c)) + '</p>' +
       (preview ? '<a class="linkbtn" href="checklist.html#example">See this example’s full plan</a>' : '<a class="linkbtn" href="#s-' + it.id + '">See this step in your list</a>');
   }
 
@@ -577,6 +586,7 @@
     el.innerHTML = '<p class="lab">Live example: a soldier who separated about 5 months ago, lives in Washington, and wants school and a job. Dates move with today\u2019s date; the appointments are samples.</p>' +
       '<div class="row1"><section class="nextup" id="pv-next" aria-label="Next up"></section><section class="tl" id="pv-tl" aria-label="Deadline line"></section></div>';
     renderNext(P, $('#pv-next'), true); renderTL(P, $('#pv-tl'));
+    el.hidden = false;
   }
 
   /* ---------- wiring ---------- */
@@ -615,6 +625,7 @@
       case 'view-date': S.view = 'date'; save(); return renderGroups();
       case 'view-agency': S.view = 'agency'; save(); return renderGroups();
       case 'print-btn': try { window.print(); } catch (err) { /* blocked */ } return;
+      case 'cal-all-top':
       case 'cal-all': {
         const evs = []; S.P.list.filter(x => !isDone(x)).forEach(x => itemEvents(x, S.P.c).forEach(ev => evs.push(ev)));
         S.appts.filter(a => diff(parseYMD(a.date), today0()) >= 0).forEach(a => evs.push(apptEvent(a)));
