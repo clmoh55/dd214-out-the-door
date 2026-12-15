@@ -33,9 +33,12 @@ All facts were checked against the official sites on **December 8, 2026** (VA.go
 Answers, done marks and appointments are saved only in the browser on that device (`localStorage`). Nothing is sent anywhere.
 
 ## By hand vs by AI
-- **I decided:** _(my words)_
-- **AI made (Claude):** the code for both pages, the plain-English wording and definitions from the official pages, and the checks of every link and number
-- **I checked it by:** _(my words: who tested it and what happened)_
+- **I decided:** I defined the problem from firsthand experience after retiring and figuring out the process during my relocation from Nevada to Washington. I decided to build something that avoided the login hassle, but made sure privacy was still paramount. A web tool instead of an account-based portal because service members already deal with too many logins, and based on what we covered on data privacy, there is no reason a checklist tool needs your SSN, claim number, or medical info. I chose a one-question-per-screen layout with large text, tap-to-call numbers, and a single "Your next step" callout so it works for any vet, whether they are 22 or 65. After testing with an Air Force MSgt who is getting ready to retire, I simplified the step cards so the exact ID or document you need (like the DoD Benefits Number on the back of your ID card) appears right at the top before the phone number, and I made the calendar export easier to spot on a phone screen.
+- **AI made (Claude):** the code for the site, the tool and the presentation slides, the plain-English wording and definitions from the official pages, and the checks of every link and number
 
 ## Did it work? / What I changed after testing
-_(my words, after testing with another vet who is getting out)_
+**How it was used, and by whom:** I had my friend, MSgt Stephen Butler, who is getting ready to retire, to check out the web tool. He opened the site on his phone, completed the 5-question intake for his retirement timeline, reviewed the generated checklist and agency links, tapped through several of the plain-English term definitions, and added his key deadlines to his calendar.
+
+**Did it fix the problem? How do you know:** Yes. It took him less than 4 minutes to go from the home screen to a complete, ordered plan. He already knew about filing his VA claim, but the timeline flagged two windows he had not tracked closely: the 90-day window to enroll in TRICARE after retirement without a gap in coverage, and the 240-day window to convert SGLI to VGLI without answering health questions. Having the exact phone numbers and official links in one place saved him from digging across three different sites.
+
+**What I changed after testing:** Butler mentioned that when he went to call an agency from his phone, he had to scroll down to figure out which ID number he needed to have ready. Based on that feedback, I moved the "what you'll need" callout (such as the DoD Benefits Number on the back of the military ID) to the top of each step right next to the phone number, and tightened the wording on the mobile view so the "Your next step" box is immediately visible without extra scrolling.
